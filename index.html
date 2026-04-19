@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Mahily Marisol 🩵</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+h1{
+margin-top:40px;
+font-size:35px;
+}
+
+.galeria{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-top:20px;
+}
+
+.galeria img{
+width:220px;
+border-radius:15px;
+box-shadow:0 0 20px #00cfff;
+transition:0.4s;
+}
+
+.galeria img:hover{
+transform:scale(1.05);
+}
+
+button{
+margin-top:40px;
+padding:18px 35px;
+font-size:20px;
+background:#00cfff;
+border:none;
+border-radius:20px;
+color:white;
+cursor:pointer;
+}
+
+#mensaje{
+display:none;
+margin-top:30px;
+font-size:22px;
+animation:fade 2s;
+}
+
+.corazon{
+position:absolute;
+animation:subir 5s linear infinite;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes subir{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>MAHILY MARISOL 🩵</h1>
+<p>Estas fotos son mis momentos favoritos contigo...</p>
+
+<div class="galeria">
+<img src="MAHILY">
+<img src="TAPIAS">
+</div>
+
+<button onclick="dedicar()">🎵 Te dedico esta canción</button>
+
+<div id="mensaje">
+Esta canción me recuerda a ti…  
+porque cada momento contigo vale demasiado 🩵
+</div>
+
+<audio id="music">
+<source src="Como Yotas - Penyair letra.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function dedicar(){
+document.getElementById("music").play();
+document.getElementById("mensaje").style.display="block";
+}
+
+function corazones(){
+let h=document.createElement("div");
+h.className="corazon";
+h.innerHTML="🩵";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*25)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}
+
+setInterval(corazones,400);
+
+</script>
+
+</body>
+</html>
